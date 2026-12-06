@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2926">
+<title>KORUBAŞI STEEL HOUSE · Yalçınsoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/r8.jpg">
+<style>
+/*
+VOICE: sakin, mimari, sinematik; az söz, çok ışık.
+IDEA: bir mimarlık ofisinin film şeridi; kamera kaydırmayla eve yaklaşır.
+PICTURE: renderların kendisi, tam ekran; yalnızca ölçek ve kaydırma, bükme yok.
+COLOUR and TYPE: çatıdan antrasit, taştan bej, perdeden kırık beyaz, ahşap lentodan bronz; Cormorant + Jost.
+LAYOUT: yapışkan tam ekran sahneler, alt köşede kısa metinler, açık zeminde iskelet ve iç mekân bantları.
+*/
+:root{
+  --anth:#2b2926;--anth2:#3a3733;--stone:#c4b49b;--stone2:#8f8270;--off:#f3efe8;--bronze:#a87a4d;--dusk:#b8c1d8;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+  --barGap:calc(100lvh - 100svh);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--anth);color:var(--off);font:300 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block}
+
+/* üst çubuk */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(var(--safe-t) + 14px) max(5vw,18px) 14px;pointer-events:none;transition:background .4s,color .4s}
+.top.solid{background:rgba(43,41,38,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.brand{font:500 13px/1 var(--sans);letter-spacing:.32em;pointer-events:auto;text-decoration:none}
+.mbtn{pointer-events:auto;background:none;border:1px solid rgba(243,239,232,.5);color:var(--off);font:400 14px/1 var(--sans);
+  padding:0 16px;height:44px;border-radius:22px;cursor:pointer}
+.mbtn:focus-visible,.gbtn:focus-visible,.menu a:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--bronze);z-index:60}
+
+.menu{position:fixed;inset:0;z-index:70;background:rgba(36,34,31,.97);display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--safe-t) + 70px) max(8vw,24px) calc(var(--safe-b) + 40px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu.open{opacity:1;visibility:visible}
+.menu a{display:block;font:500 clamp(26px,6vw,40px)/1.25 var(--serif);text-decoration:none;padding:6px 0;color:var(--off)}
+.menu a span{font:400 13px var(--sans);color:var(--stone);margin-left:10px}
+.menu .x{position:absolute;top:calc(var(--safe-t) + 14px);right:max(5vw,18px)}
+
+/* sahneler */
+.sc{position:relative;height:calc(var(--h,250) * 1svh)}
+.stk{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--anth)}
+.ly{position:absolute;inset:0;will-change:opacity}
+.ly img.bd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:none;will-change:opacity}
+html.pt .shade{background:linear-gradient(180deg,rgba(25,23,21,.4) 0%,rgba(25,23,21,0) 22%,rgba(25,23,21,0) 50%,rgba(25,23,21,.6) 100%)}
+.ly img:not(.bd){position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;user-select:none;-webkit-user-select:none}
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(25,23,21,.45) 0%,rgba(25,23,21,0) 26%,rgba(25,23,21,0) 52%,rgba(25,23,21,.72) 100%)}
+.cap{position:absolute;left:max(6vw,20px);right:max(6vw,20px);bottom:calc(var(--barGap) + var(--safe-b) + clamp(36px,8vh,80px));
+  max-width:560px;opacity:0;transform:translateY(24px);will-change:opacity,transform}
+.cap .k{font:400 13px/1.3 var(--sans);color:var(--stone);margin:0 0 10px}
+.cap h2{font:500 clamp(34px,5.4vw,56px)/1.05 var(--serif);margin:0 0 12px;text-wrap:balance}
+.cap p{margin:0;font-size:16px;color:rgba(243,239,232,.88);max-width:46ch}
+.cap.r{left:auto;text-align:right}
+.cap.r p{margin-left:auto}
+
+/* açılış */
+.hero .shade{background:linear-gradient(180deg,rgba(25,23,21,.55) 0%,rgba(25,23,21,.1) 35%,rgba(25,23,21,.15) 55%,rgba(25,23,21,.78) 100%)}
+.ht{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;text-align:center;
+  padding:calc(var(--safe-t) + 92px) 22px calc(var(--barGap) + var(--safe-b) + 28px);will-change:opacity,transform}
+.ht .firm{font:500 clamp(22px,4.2vw,34px)/1 var(--sans);letter-spacing:.42em;margin:0;padding-left:.42em}
+.ht .sub{font:400 12px/1 var(--sans);letter-spacing:.34em;color:var(--stone);margin:12px 0 0;padding-left:.34em}
+.ht h1{font:500 clamp(40px,8.6vw,96px)/1 var(--serif);margin:0 0 16px;text-wrap:balance}
+.ht .mot{font:italic 500 clamp(21px,3vw,30px)/1.25 var(--serif);margin:0 0 10px}
+.ht .loc{font:400 14px/1.4 var(--sans);color:var(--stone);margin:0}
+.ht .cue{font:400 13px/1.4 var(--sans);color:rgba(243,239,232,.78);margin:0}
+.cue i{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--off),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* açık bantlar */
+.band{background:var(--off);color:var(--anth);padding:clamp(64px,10vw,130px) max(6vw,20px)}
+.wrap{max-width:1240px;margin:0 auto}
+.band .k{font:400 13px/1.3 var(--sans);color:var(--bronze);margin:0 0 12px}
+.band h2{font:500 clamp(34px,5vw,52px)/1.05 var(--serif);margin:0 0 16px;text-wrap:balance}
+.band p.lead{max-width:60ch;margin:0;color:#5b544c}
+
+/* iskelet */
+.sk .stk{background:var(--off);color:var(--anth)}
+.skin{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--safe-t) + 84px) max(6vw,20px) calc(var(--barGap) + var(--safe-b) + 34px);max-width:1240px;margin:0 auto}
+.skin h2{font:500 clamp(32px,5vw,52px)/1.05 var(--serif);margin:0 0 8px}
+.skin .k{font:400 13px var(--sans);color:var(--bronze);margin:0 0 8px}
+.dg{position:relative}
+.dg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;will-change:opacity,transform}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid #d6cdbf;padding-top:14px}
+.steps div{font:400 14px/1.35 var(--sans);color:#8a8278;transition:color .3s}
+.steps div b{display:block;font:500 22px/1.1 var(--serif);color:inherit;margin-bottom:4px}
+.steps div.on{color:var(--anth)}
+.steps div.on b{color:var(--bronze)}
+
+/* galeri */
+.gal{background:var(--anth2);padding:clamp(64px,9vw,120px) 0}
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 max(6vw,20px);max-width:1352px;margin:0 auto 28px}
+.gal h2{font:500 clamp(34px,5vw,52px)/1.05 var(--serif);margin:0}
+.gal .k{font:400 13px var(--sans);color:var(--stone);margin:0 0 10px}
+.gbtns{display:flex;gap:10px;flex:none}
+.gbtn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(243,239,232,.45);background:none;color:var(--off);font:400 20px/1 var(--sans);cursor:pointer}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(6vw,20px);scroll-padding:0 max(6vw,20px);
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(78vw,980px);scroll-snap-align:start;margin:0}
+.card .ph{aspect-ratio:16/9;overflow:hidden;background:#222}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.03)}
+.gal.sq .card{flex-basis:min(70vw,560px)}
+.gal.sq .card .ph{aspect-ratio:1/1;background:#e9e4dc}
+.gal.sq .card .ph img{object-fit:contain}
+.gal.sq .card.wide{flex-basis:min(86vw,996px)}
+.gal.sq .card.wide .ph{aspect-ratio:16/9}
+.card figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0;font-size:15px;color:rgba(243,239,232,.8)}
+.card figcaption b{font:500 21px/1.2 var(--serif);color:var(--off)}
+
+/* iç mekan */
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.room{position:relative;aspect-ratio:3/4;background:linear-gradient(160deg,#d8ccb8,#b9a88e);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:var(--anth)}
+.room::before{content:"";position:absolute;inset:14px;border:1px solid rgba(43,41,38,.22)}
+.room b{position:relative;font:500 clamp(23px,2.4vw,30px)/1.1 var(--serif)}
+.room span{position:relative;font-size:14px;color:#5b544c;margin-top:6px}
+
+/* final ve alt bilgi */
+.fin .cap{text-align:center;left:0;right:0;margin:0 auto;max-width:none;padding:0 20px}
+.fin .cap h2{font-size:clamp(40px,8vw,88px)}
+.fin .cap p{margin:0 auto}
+footer{background:#211f1d;padding:clamp(70px,10vw,130px) max(6vw,20px) calc(var(--safe-b) + 48px);text-align:center}
+footer .firm{font:500 clamp(24px,4.6vw,40px)/1.1 var(--sans);letter-spacing:.32em;padding-left:.32em;margin:0}
+footer .sub{font:400 12px var(--sans);letter-spacing:.3em;color:var(--stone);margin:14px 0 34px;padding-left:.3em}
+footer .url{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:1px solid var(--bronze);border-radius:24px;
+  font:400 16px var(--sans);text-decoration:none;color:var(--off)}
+footer .url:hover{background:var(--bronze)}
+footer .fine{margin:40px 0 0;font-size:13px;color:#8a8278}
+
+@media (max-width:760px){
+  .gal.sq .card{flex-basis:86vw}
+  .gal.sq .card.wide .ph{aspect-ratio:1/1}
+  .rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .room{padding:16px}.room::before{inset:10px}
+  .card{flex-basis:86vw}
+  .card .ph{aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr;gap:6px}
+  .steps div{display:none}.steps div.on{display:block}
+  .gbtns{display:none}
+  .cap.r{left:max(6vw,20px);text-align:left}.cap.r p{margin-left:0}
+}
+/* teknik */
+.skh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.zbtn{height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--bronze);background:none;color:var(--anth);font:400 14px var(--sans);cursor:pointer;flex:none}
+.zbtn:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.dg{cursor:zoom-in}
+.tech .figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:40px 0 8px;border-top:1px solid #d6cdbf}
+.figs div{padding:20px 14px 18px 0;border-bottom:1px solid #d6cdbf}
+.figs b{display:block;font:500 clamp(30px,3.6vw,44px)/1 var(--serif);color:var(--anth);white-space:nowrap}
+.figs span{display:block;font-size:14px;color:#6b635a;margin-top:6px;line-height:1.35}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;margin-top:28px}
+.specs article{padding:20px 0;border-bottom:1px solid #e2dace}
+.specs h3,.sect h3{font:500 24px/1.15 var(--serif);margin:0 0 8px;color:var(--anth)}
+.specs p{margin:0;color:#4f4942;font-size:16px}
+.sect{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;margin-top:56px}
+.wl{display:flex;justify-content:space-between;font-size:13px;color:#6b635a;margin:6px 0 8px}
+.wall{display:flex;height:150px;border:1px solid #cfc5b6}
+.wall i{display:block;flex-basis:0;min-width:3px}
+.w1{background:#5f6d68}.w2{background:#fbf8f3}.w3{background:#b3aca2}
+.w4{background:linear-gradient(90deg,transparent 0 47%,#b4603d 47% 53%,transparent 53%),repeating-linear-gradient(0deg,#dcc69d 0 33px,#b4603d 33px 37px)}
+.w5{background:#b3aca2}.w6{background:#3d4c50}
+.w7{background:linear-gradient(115deg,transparent 30%,rgba(90,70,50,.18) 30.5%,transparent 31%),linear-gradient(60deg,transparent 55%,rgba(90,70,50,.18) 55.5%,transparent 56%),linear-gradient(170deg,transparent 45%,rgba(90,70,50,.18) 45.5%,transparent 46%),linear-gradient(180deg,#d6c3a8,#bca487)}
+.layers{list-style:none;margin:16px 0 0;padding:0}
+.layers li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid #e2dace;font-size:15px;color:#4f4942}
+.layers em{font-style:normal;color:var(--bronze);font-weight:500}
+.layers b{font-weight:500;color:var(--anth);white-space:nowrap}
+.sum{font:500 22px var(--serif);margin:16px 0 4px;color:var(--anth)}
+.fn{font-size:13px;color:#7a7268;margin:6px 0 0}
+.fnd{margin-top:14px;border:1px solid #cfc5b6}
+.fnd div{padding:12px 14px;font-size:15px;color:var(--anth)}
+.f1{background:#cfcac2;min-height:84px;display:flex;align-items:center}
+.f2{background:#2f3436;color:var(--off)!important;padding:6px 14px!important;font-size:13px!important}
+.f3{background:#e3ddd3;min-height:46px}
+.f4{min-height:60px;background:radial-gradient(circle at 20% 40%,#9c948a 2px,transparent 3px) 0 0/14px 12px,radial-gradient(circle at 70% 70%,#8a8279 2px,transparent 3px) 0 0/11px 13px,#c8c0b4}
+/* çizim büyütme */
+.lbx{position:fixed;inset:0;z-index:90;background:#f3efe8;display:none;touch-action:none;overscroll-behavior:contain}
+.lbx.open{display:block}
+.lbx .stage{position:absolute;inset:0;overflow:hidden}
+.lbx img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.lbx .tb{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(var(--safe-t) + 12px) max(4vw,14px) 10px;background:rgba(243,239,232,.9);color:var(--anth);z-index:2}
+.lbx .tb .t{font:500 19px/1.2 var(--serif)}
+.lbx .tb .mbtn{color:var(--anth);border-color:rgba(43,41,38,.4)}
+.lbx .bb{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(var(--safe-b) + 14px);text-align:center;font-size:13px;color:#6b635a;background:rgba(243,239,232,.9);z-index:2}
+.lbx .nv{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(43,41,38,.35);background:rgba(243,239,232,.85);color:var(--anth);font-size:20px;cursor:pointer}
+.lbx .nv.p{left:max(3vw,10px)}.lbx .nv.n{right:max(3vw,10px)}
+@media (max-width:900px){.tech .figs{grid-template-columns:repeat(3,minmax(0,1fr))}.sect{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.specs{grid-template-columns:minmax(0,1fr)}.tech .figs{grid-template-columns:repeat(2,minmax(0,1fr))}.wall{height:110px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cue i{animation:none}
+  .card img{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="top" id="top">
+  <a class="brand" href="#acilis">YALÇINSOY</a>
+  <button class="mbtn" id="mopen" aria-expanded="false" aria-controls="menu">Bölümler</button>
+</header>
+<nav class="menu" id="menu" aria-label="Bölümler">
+  <button class="mbtn x" id="mclose">Kapat</button>
+  <a href="#dis-cephe">Dış cephe</a>
+  <a href="#giris">Bahçeden eve giriş</a>
+  <a href="#salon">Salon ve şömine</a>
+  <a href="#mutfak">Mutfak</a>
+  <a href="#yatak">Yatak odası</a>
+  <a href="#kapi">Ahşap kapı detayları</a>
+  <a href="#banyo">Banyo</a>
+  <a href="#teras">Teras ve gölgelik</a>
+  <a href="#iskelet">Çelik taşıyıcı sistem</a>
+  <a href="#teknik">Teknik özellikler</a>
+  <a href="#peyzaj">Bahçe ve peyzaj</a>
+  <a href="#gun-batimi">Gün batımı</a>
+</nav>
+
+<main>
+<!-- AÇILIŞ -->
+<section class="sc hero" id="acilis" style="--h:210">
+  <div class="stk">
+    <div class="ly" data-img="r8" data-k="0:1.06:.2:.5;1:1.2:.5:.46" data-pk="0:0:.56:.5;.12:0:.56:.5;.85:1:.5:.5"><img class="bd" src="img/bg8.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/r8.jpg" alt="KORUBAŞI STEEL HOUSE, gün batımında teras ve taş duvar" width="1600" height="900" fetchpriority="high"></div>
+    <div class="shade"></div>
+    <div class="ht" id="ht">
+      <div>
+        <p class="firm">YALÇINSOY</p>
+        <p class="sub">MÜHENDİSLİK &amp; MİMARLIK</p>
+      </div>
+      <div>
+        <h1>KORUBAŞI STEEL HOUSE</h1>
+        <p class="mot">Doğanın dokusuyla, mühendisliğin gücüyle.</p>
+        <p class="loc">Korubaşı · Ayvacık · Çanakkale</p>
+      </div>
+      <p class="cue">Keşfetmek için aşağı kaydırın.<i></i></p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 DIŞ CEPHE -->
+<section class="sc" id="dis-cephe" style="--h:240">
+  <div class="stk">
+    <div class="ly" data-k="0:1.28:.48:.6;1:1:.5:.5" data-pk="0:0:.48:.5;.1:0:.48:.5;.78:1:.5:.5"><img class="bd" src="img/bg2.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/r2.jpg" alt="Ön cephe: taş duvar, antrasit çatı ve cam giriş kütlesi" width="1600" height="900" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="cap" data-t=".08:.82">
+      <p class="k">Dış cephe</p>
+      <h2>Taş, çelik ve cam</h2>
+      <p>Doğal taş örgü cephe, antrasit çatı ve siyah çerçeveli cam giriş kütlesi. Sade bir siluet, köy dokusuyla sakin bir uyum.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 BAHÇEDEN GİRİŞ -->
+<section class="sc" id="giris" style="--h:320">
+  <div class="stk">
+    <div class="ly" data-k="0:1:.4:.45;.55:1.3:.3:.4" data-o="0:1;.48:1;.6:0" data-pk="0:0:.33:.5;.42:1:.5:.5"><img class="bd" src="img/bg1.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/r1.jpg" alt="Kuşbakışı: taş bahçe duvarı, basamak taşları ve giriş" width="1600" height="900" loading="lazy"></div>
+    <div class="ly" data-k="0:1.08:.5:.5;.5:1.08:.5:.5;1:1.18:.42:.54" data-o="0:0;.48:0;.6:1" data-pk="0:0:.39:.5;.55:0:.39:.5;.95:1:.5:.5"><img class="bd" src="img/bg9.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/r9.jpg" alt="Mikrobeton çerçeveli giriş ve basamak taşları" width="1600" height="900" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="cap" data-t=".04:.44">
+      <p class="k">Bahçeden eve giriş</p>
+      <h2>Taş duvarın içinde bir avlu</h2>
+      <p>Yolu bahçeden ayıran alçak taş duvar, yerel bitkiler ve basamak taşlarıyla eve uzanan sakin bir yürüyüş.</p>
+    </div>
+    <div class="cap r" data-t=".62:.98">
+      <p class="k">Giriş</p>
+      <h2>Çerçevelenmiş bir karşılama</h2>
+      <p>Mikrobeton giriş çerçevesi, ham taşın içinde kapıyı belirginleştirir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 SALON VE ŞÖMİNE -->
+<section class="sc" id="salon" style="--h:380">
+  <div class="stk">
+    <div class="ly" data-k="0:1.18:.25:.55;.36:1:.4:.5" data-pk="0:0:.21:.55;.28:1:.5:.5" data-o="0:1;.3:1;.38:0"><img class="bd" src="img/bgi1.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/i1.jpg" alt="Salon: odun bölmeli şömine, TV duvarı ve ahşap raflar" width="1600" height="900" loading="lazy"></div>
+    <div class="ly" data-k="0:1.12:.3:.5;.7:1:.4:.5" data-pk="0:0:.25:.5;.3:0:.25:.5;.6:1:.5:.5" data-o="0:0;.3:0;.38:1;.64:1;.72:0"><img class="bd" src="img/bgi2.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/i2.jpg" alt="Salon: şömine duvarı ve bahçeye açılan büyük pencere" width="1600" height="900" loading="lazy"></div>
+    <div class="ly" data-k="0:1:.5:.5;1:1.15:.4:.5" data-pk="0:0:.35:.5;.66:0:.35:.5;.97:1:.5:.5" data-o="0:0;.64:0;.72:1"><img class="bd" src="img/bgi3.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/i3.jpg" alt="Salondan mutfağa geçiş ve boy dolapları" width="1600" height="900" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="cap" data-t=".03:.3">
+      <p class="k">Salon ve şömine</p>
+      <h2>Şöminenin sıcaklığı</h2>
+      <p>Odun bölmeli şömine, uzun alçak ahşap dolap ve açık raflar. Beyaz yüzeyler ışığı yumuşakça dağıtır.</p>
+    </div>
+    <div class="cap r" data-t=".38:.64">
+      <p class="k">Salon</p>
+      <h2>Bahçeye açılan pencere</h2>
+      <p>Yere kadar inen büyük pencere salonu gün ışığı ve yeşille doldurur.</p>
+    </div>
+    <div class="cap" data-t=".72:.98">
+      <p class="k">Salondan mutfağa</p>
+      <h2>Kesintisiz bir geçiş</h2>
+      <p>Boy dolapları duvarın içinde sessizce kaybolur; salon ve mutfak tek bir aydınlık mekânda buluşur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 MUTFAK -->
+<section class="sc" id="mutfak" style="--h:380">
+  <div class="stk">
+    <div class="ly" data-k="0:1.15:.55:.55;.36:1:.5:.5" data-pk="0:0:.55:.55;.28:1:.5:.5" data-o="0:1;.3:1;.38:0"><img class="bd" src="img/bgi4.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/i4.jpg" alt="Mutfak: ada, açık ahşap kapaklar ve pencere" width="1600" height="900" loading="lazy"></div>
+    <div class="ly" data-k="0:1.12:.55:.45;.7:1:.5:.5" data-pk="0:0:.55:.45;.3:0:.55:.45;.6:1:.5:.5" data-o="0:0;.3:0;.38:1;.64:1;.72:0"><img class="bd" src="img/bgi5.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/i5.jpg" alt="Mutfak tezgâhı ve bahçeye bakan pencere" width="1600" height="900" loading="lazy"></div>
+    <div class="ly" data-k="0:1:.5:.5;1:1.15:.6:.5" data-pk="0:0:.6:.5;.66:0:.6:.5;.97:1:.5:.5" data-o="0:0;.64:0;.72:1"><img class="bd" src="img/bgi6.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/i6.jpg" alt="Mutfak adası ve bahçeye açılan cam kapı" width="1600" height="900" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="cap" data-t=".03:.3">
+      <p class="k">Mutfak</p>
+      <h2>Ada etrafında toplanan mutfak</h2>
+      <p>Mermer görünümlü tezgâh, açık ahşap kapaklar ve beyaz bir ada.</p>
+    </div>
+    <div class="cap r" data-t=".38:.64">
+      <p class="k">Tezgâh</p>
+      <h2>Pencere önünde çalışma</h2>
+      <p>Ocağın önündeki pencere bahçeye bakar; ahşap açık raflar mutfağa sıcaklık katar.</p>
+    </div>
+    <div class="cap" data-t=".72:.98">
+      <p class="k">Dışarıya açılan mutfak</p>
+      <h2>Bahçeyle aynı hizada</h2>
+      <p>Cam kapı mutfağı taş cepheye ve bahçeye bağlar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- YATAK ODASI -->
+<section class="sc" id="yatak" style="--h:300">
+  <div class="stk">
+    <div class="ly" data-all="1" data-k="0:1:.5:.5;1:1:.5:.5" data-pk="0:.15:.5:.5;.45:1:.5:.5" data-o="0:1;.46:1;.58:0"><img class="bd" src="img/bgy2.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/y2.jpg" alt="Yatak odası: yüzer meşe komodinler, siyah abajurlar ve tablo" width="1024" height="1536" loading="lazy"></div>
+    <div class="ly" data-all="1" data-k="0:1:.5:.5;1:1:.5:.5" data-pk="0:.6:.5:.5;.5:.6:.5:.5;.95:1:.5:.5" data-o="0:0;.46:0;.58:1"><img class="bd" src="img/bgy1.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/y1.jpg" alt="Giyinme dolabı: perde, açık raflar ve hasır sepetler" width="1024" height="1536" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="cap" data-t=".04:.44">
+      <p class="k">Yatak odası</p>
+      <h2>Sakin bir dinlenme alanı</h2>
+      <p>Yüzer meşe komodinler, siyah abajurlar ve pencereden görünen taş duvar.</p>
+    </div>
+    <div class="cap r" data-t=".6:.98">
+      <p class="k">Giyinme alanı</p>
+      <h2>Perdenin ardında düzen</h2>
+      <p>Açık raflar, askılık ve hasır sepetlerle sade bir giyinme dolabı.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 AHŞAP KAPI -->
+<section class="sc" id="kapi" style="--h:320">
+  <div class="stk">
+    <div class="ly" data-k="0:1.18:.42:.54;.5:2.1:.39:.56" data-o="0:1;.5:1;.62:0" data-pk="0:0:.39:.5;.5:-.7:.39:.56"><img class="bd" src="img/bg9.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/r9.jpg" alt="Ahşap kapı ve mikrobeton çerçeve detayı" width="1600" height="900" loading="lazy"></div>
+    <div class="ly" data-k="0:2.1:.48:.66;.5:2.1:.48:.66;1:1.5:.48:.62" data-o="0:0;.5:0;.62:1" data-pk="0:-.6:.48:.66;.55:-.6:.48:.66;.98:1:.5:.5"><img class="bd" src="img/bg2.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/r2.jpg" alt="Siyah çelik çerçeveli cam kutu içinde ahşap kapı" width="1600" height="900" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="cap" data-t=".12:.48">
+      <p class="k">Ahşap kapı detayları</p>
+      <h2>Taşın içinde sıcak bir yüzey</h2>
+      <p>Ahşap kapı, taşın ham dokusunu yumuşatır. İnce dikey kulp ve sade kasa, detayı sessiz bırakır.</p>
+    </div>
+    <div class="cap r" data-t=".64:.98">
+      <p class="k">Cam giriş kutusu</p>
+      <h2>Çelik çerçeve, ahşap kalp</h2>
+      <p>Ön cephede kapı, ince siyah çelik çerçeveli bir cam kutunun içinde korunur ve ışığı içeri taşır.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 BANYO -->
+<section class="sc" id="banyo" style="--h:380">
+  <div class="stk">
+    <div class="ly" data-k="0:1.12:.45:.5;.36:1:.5:.5" data-pk="0:0:.42:.55;.28:1:.5:.5" data-o="0:1;.3:1;.38:0"><img class="bd" src="img/bgba1.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/ba1.jpg" alt="Banyo: kemerli duş bölmesi, taş lavabo ve pencere" width="1600" height="900" loading="lazy"></div>
+    <div class="ly" data-k="0:1.12:.35:.55;.7:1:.45:.5" data-pk="0:0:.36:.6;.3:0:.36:.6;.6:1:.5:.5" data-o="0:0;.3:0;.38:1;.64:1;.72:0"><img class="bd" src="img/bgba2.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/ba2.jpg" alt="Taş lavabo, kemer ve pencere yakın plan" width="1600" height="900" loading="lazy"></div>
+    <div class="ly" data-k="0:1:.5:.5;1:1.15:.45:.5" data-pk="0:0:.42:.5;.66:0:.42:.5;.97:1:.5:.5" data-o="0:0;.64:0;.72:1"><img class="bd" src="img/bgba7.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/ba7.jpg" alt="Panjur kapaklı meşe dolap ve organik formlu ayna" width="1600" height="900" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="cap" data-t=".03:.3">
+      <p class="k">Banyo</p>
+      <h2>Kemerin yumuşak çizgisi</h2>
+      <p>Kemerli duş bölmesi, pencereden gelen gün ışığı ve çatıdaki siyah çelik kiriş.</p>
+    </div>
+    <div class="cap r" data-t=".38:.64">
+      <p class="k">Lavabo</p>
+      <h2>Doğal taş, beyaz tezgâh</h2>
+      <p>Mikro beton tezgâh üzerinde doğal taş çanak lavabo ve siyah armatürler.</p>
+    </div>
+    <div class="cap" data-t=".72:.98">
+      <p class="k">Dolap ve ayna</p>
+      <h2>Meşe ve organik form</h2>
+      <p>Panjur kapaklı meşe dolaplar ve siyah çerçeveli organik ayna.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gal sq" id="banyo-detay">
+  <div class="head">
+    <div><p class="k">Banyo detayları</p><h2>Yakından</h2></div>
+    <div class="gbtns"><button class="gbtn gp" aria-label="Önceki görsel">&lsaquo;</button><button class="gbtn gn" aria-label="Sonraki görsel">&rsaquo;</button></div>
+  </div>
+  <div class="track" tabindex="0" aria-label="Banyo detay görselleri">
+    <figure class="card"><div class="ph"><img src="img/ba4.jpg" alt="Taş lavabo, çamaşır makinesi nişi ve ayna" loading="lazy"></div><figcaption><b>Lavabo ve ayna</b><span>1 / 5</span></figcaption></figure>
+    <figure class="card"><div class="ph"><img src="img/ba8.jpg" alt="Lavabo duvarı ve kemer perspektifi" loading="lazy"></div><figcaption><b>Lavabo ve kemer</b><span>2 / 5</span></figcaption></figure>
+    <figure class="card"><div class="ph"><img src="img/ba6.jpg" alt="Lavabo duvarı ön görünüş" loading="lazy"></div><figcaption><b>Lavabo duvarı görünüşü</b><span>3 / 5</span></figcaption></figure>
+    <figure class="card"><div class="ph"><img src="img/ba3.jpg" alt="Duşla birlikte kesit görünüş" loading="lazy"></div><figcaption><b>Duşla birlikte kesit</b><span>4 / 5</span></figcaption></figure>
+    <figure class="card wide"><div class="ph"><img src="img/ba5.jpg" alt="Banyo geniş perspektif" loading="lazy"></div><figcaption><b>Geniş perspektif</b><span>5 / 5</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- TERAS -->
+<section class="sc" id="teras" style="--h:300">
+  <div class="stk">
+    <div class="ly" data-k="0:1.14:.36:.55;1:1:.62:.5" data-o="0:1;.46:1;.62:0" data-pk="0:0:.4:.5;.9:1:.5:.5"><img class="bd" src="img/bg5.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/r5.jpg" alt="Perdeli teras" width="1600" height="900" loading="lazy"></div>
+    <div class="ly" data-k="0:1.14:.36:.55;1:1:.62:.5" data-o="0:0;.46:0;.62:1" data-pk="0:0:.4:.5;.9:1:.5:.5"><img class="bd" src="img/bg6.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/r6.jpg" alt="Ahşap lamelli teras" width="1600" height="900" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="cap" data-t=".06:.44">
+      <p class="k">Teras ve gölgelik</p>
+      <h2>Hafif perdelerle yumuşak gölge</h2>
+      <p>Evin dışarıya uzanan yaşam alanı. Rüzgârla hareket eden perdeler terası serin ve mahrem tutar.</p>
+    </div>
+    <div class="cap r" data-t=".64:.98">
+      <p class="k">Aynı teras, diğer hâli</p>
+      <h2>Ahşap lamellerle ritmik ışık</h2>
+      <p>Dikey ahşap lameller gün boyunca taş duvara çizgili gölgeler düşürür.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ÇELİK İSKELET -->
+<section class="sc sk" id="iskelet" style="--h:300">
+  <div class="stk">
+    <div class="skin">
+      <div>
+        <p class="k">Taşıyıcı sistem modeli</p>
+        <div class="skh"><h2>Taşın ardında çelik</h2><button class="zbtn" id="dgz" aria-label="Çizimi tam ekran ve yakınlaştırılabilir aç">Çizimi büyüt</button></div>
+      </div>
+      <div class="dg" id="dg">
+        <img src="img/t1.jpg" alt="Çelik karkas ve kolon taban ankrajları modeli" data-t="Çelik karkas ve kolon taban ankrajları" loading="lazy">
+        <img src="img/t2.jpg" alt="Betonarme kabuklu kompozit kolonlar modeli" data-t="Betonarme kabuklu kompozit kolonlar" loading="lazy">
+        <img src="img/t3.jpg" alt="Çatı aşıkları ve çelik çaprazlar modeli" data-t="Çatı aşıkları ve çelik çaprazlar" loading="lazy">
+      </div>
+      <div class="steps" id="steps">
+        <div><b>Çelik karkas</b>Çelik karkas ve kolon taban ankrajları</div>
+        <div><b>Kompozit kolonlar</b>Betonarme kabuklu kompozit kolonlar</div>
+        <div><b>Çatı sistemi</b>Çatı aşıkları ve çelik çaprazlar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEKNİK ÖZELLİKLER -->
+<section class="band tech" id="teknik">
+  <div class="wrap">
+    <p class="k">Teknik şartname · 19.11.2026</p>
+    <h2>Teknik özellikler</h2>
+    <p class="lead">Korubaşı Köyü 140 Ada 9 Parsel Konut Projesi · Korubaşı Köyü, Ayvacık, Çanakkale</p>
+
+    <div class="figs">
+      <div><b>40 cm</b><span>Betonarme radye temel</span></div>
+      <div><b>C30/35</b><span>Beton dayanım sınıfı</span></div>
+      <div><b>5 ton</b><span>Hadde çeliği</span></div>
+      <div><b>4 ton</b><span>Betonarme donatısı</span></div>
+      <div><b>50 cm</b><span>Dış duvar, ölçülü katmanlar</span></div>
+      <div><b>A1</b><span>Yangına tepki sınıfı</span></div>
+    </div>
+
+    <div class="specs">
+      <article><h3>Temel ve su yalıtımı</h3><p>Betonarme radye temelin altında mıcır ve grobeton bulunur. Temel altı su yalıtımı membranla bohçalama yöntemiyle yapılmıştır.</p></article>
+      <article><h3>Taşıyıcı sistem</h3><p>40 cm kalınlığında betonarme radye temel üzerine ankrajlanan ağır çelik karkas. Karkasta hadde çelik profiller, çelik çaprazlar ve birleşim plakaları kullanılmıştır. Kompozit kolonlar çelik çekirdek ve donatılı betonarme kabuktan oluşur.</p></article>
+      <article><h3>Duvarlar ve taş cephe</h3><p>Dış duvarlarda içi taş yünü dolgulu, mukavemeti yüksek tuğla. Dış cephede kuru taş görünümlü doğal taş kaplama: kenarları elle biçimlendirilmiş, farklı boydaki taşlar birlikte örülmüş; köşelerde ve pencere çevrelerinde köşe taşları. İç bölmeler tuğladır.</p></article>
+      <article><h3>Isı yalıtımı ve malzeme</h3><p>Duvarlarda ve çatıda ısı yalıtımı için yanmaz taş yünü. Binada yangına tepki sınıfı A1 olan yanmaz ürünlerin kullanılmasına özen gösterilmiştir.</p></article>
+      <article><h3>Çatı ve doğramalar</h3><p>Çatı kaplaması antrasit gri Onduline. Pencere doğramaları ve yağmur olukları da aynı renktedir.</p></article>
+      <article><h3>İç mekân ve ince işler</h3><p>Planda salon ve mutfak, genel banyo, ebeveyn banyosu ve giyinme alanı bulunur. Zeminlerde seramik; iç cephede Jotun boya, renk Skylight.</p></article>
+      <article><h3>Isıtma ve elektrik altyapısı</h3><p>Sulu yerden ısıtma tesisatında paslanmaz çelik kolektör. Temel topraklaması ile enerji ve bahçe aydınlatma hatları için girişler hazırlanmıştır.</p></article>
+    </div>
+
+    <div class="sect">
+      <div class="wallbox">
+        <h3>Dış duvar kesiti</h3>
+        <div class="wl"><span>İç mekân</span><span>Dış cephe</span></div>
+        <div class="wall" aria-hidden="true">
+          <i class="w1" style="flex-grow:.7"></i><i class="w2" style="flex-grow:.9"></i><i class="w3" style="flex-grow:2.5"></i><i class="w4" style="flex-grow:20"></i><i class="w5" style="flex-grow:2.5"></i><i class="w6" style="flex-grow:.7"></i><i class="w7" style="flex-grow:25"></i>
+        </div>
+        <ol class="layers">
+          <li><em>1</em><span>Jotun iç cephe boyası</span><b>Skylight</b></li>
+          <li><em>2</em><span>Alçı sıva</span><b>İç yüzey</b></li>
+          <li><em>3</em><span>Kara sıva</span><b>2,5 cm</b></li>
+          <li><em>4</em><span>İçi taş yünü dolgulu tuğla</span><b>20 cm</b></li>
+          <li><em>5</em><span>Kara sıva</span><b>2,5 cm</b></li>
+          <li><em>6</em><span>Çimento esaslı sürme yalıtım</span><b>Dış yüzey</b></li>
+          <li><em>7</em><span>Doğal taş duvar</span><b>25 cm</b></li>
+        </ol>
+        <p class="sum">2,5 + 20 + 2,5 + 25 = <b>50 cm</b></p>
+        <p class="fn">Boya, alçı sıva ve sürme yalıtım kalınlıkları bu toplama ilavedir. Kesit şematiktir; ince katmanlar okunabilirlik için büyütülmüştür.</p>
+      </div>
+      <div class="fndbox">
+        <h3>Temel katmanları</h3>
+        <div class="fnd">
+          <div class="f1">Betonarme radye temel (40 cm)</div>
+          <div class="f2">Su yalıtım membranı</div>
+          <div class="f3">Grobeton</div>
+          <div class="f4">Mıcır</div>
+        </div>
+        <p class="fn">Şematik kesit. Katman kalınlıkları ölçeksizdir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEYZAJ -->
+<section class="gal" id="peyzaj">
+  <div class="head">
+    <div><p class="k">Bahçe ve peyzaj</p><h2>Her köşeden</h2></div>
+    <div class="gbtns"><button class="gbtn gp" aria-label="Önceki görsel">&lsaquo;</button><button class="gbtn gn" aria-label="Sonraki görsel">&rsaquo;</button></div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Peyzaj görselleri">
+    <figure class="card"><div class="ph"><img src="img/r3.jpg" alt="Köşe perspektifi, bahçe ve taş duvar" loading="lazy" style="object-position:45% 50%"></div><figcaption><b>Köşe perspektifi</b><span>1 / 3</span></figcaption></figure>
+    <figure class="card"><div class="ph"><img src="img/r4.jpg" alt="Avlu, teras ve perdeler" loading="lazy" style="object-position:40% 50%"></div><figcaption><b>Avlu ve teras</b><span>2 / 3</span></figcaption></figure>
+    <figure class="card"><div class="ph"><img src="img/r7.jpg" alt="Yoldan görünüm" loading="lazy" style="object-position:45% 60%"></div><figcaption><b>Yoldan görünüm</b><span>3 / 3</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 8 GÜN BATIMI -->
+<section class="sc fin" id="gun-batimi" style="--h:230">
+  <div class="stk">
+    <div class="ly" data-k="0:1.35:.14:.45;1:1:.42:.5" data-pk="0:0:.56:.5;.75:1:.5:.5"><img class="bd" src="img/bg8.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/r8.jpg" alt="Gün batımında tamamlanmış ev" width="1600" height="900" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="cap" data-t=".2:1.01">
+      <p class="k">Gün batımı</p>
+      <h2>KORUBAŞI STEEL HOUSE</h2>
+      <p>Korubaşı · Ayvacık · Çanakkale</p>
+    </div>
+  </div>
+</section>
+</main>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Taşıyıcı sistem çizimi">
+  <div class="stage" id="stage"><img id="lbimg" alt=""></div>
+  <div class="tb"><span class="t" id="lbt"></span><button class="mbtn" id="lbc">Kapat</button></div>
+  <button class="nv p" id="lbp" aria-label="Önceki çizim">&lsaquo;</button>
+  <button class="nv n" id="lbn" aria-label="Sonraki çizim">&rsaquo;</button>
+  <div class="bb">İki parmakla yakınlaştırın · Çift dokunuş: yakınlaştır · Kaydırın: sonraki çizim</div>
+</div>
+
+
+<footer>
+  <p class="firm">YALÇINSOY İNŞAAT</p>
+  <p class="sub">MÜHENDİSLİK &amp; MİMARLIK</p>
+  <a class="url" href="https://www.yalcinsoy.com" target="_blank" rel="noopener">www.yalcinsoy.com</a>
+  <p class="fine">Görseller proje renderlarıdır.</p>
+</footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const parse=s=>(s||'').split(';').filter(Boolean).map(r=>r.split(':').map(Number));
+function at(keys,p){
+  if(!keys.length) return null;
+  if(p<=keys[0][0]) return keys[0].slice(1);
+  for(let i=1;i<keys.length;i++){
+    const a=keys[i-1],b=keys[i];
+    if(p<=b[0]){const t=ease((p-a[0])/((b[0]-a[0])||1));return a.slice(1).map((v,j)=>v+(b[j+1]-v)*t);}
+  }
+  return keys[keys.length-1].slice(1);
+}
+const scenes=[...document.querySelectorAll('.sc')].map(el=>({
+  el,stk:el.querySelector('.stk'),
+  layers:[...el.querySelectorAll('.ly')].map(l=>({l,img:l.querySelector('img:not(.bd)'),all:!!l.dataset.all,iw:+l.querySelector('img:not(.bd)').getAttribute('width')||1600,ih:+l.querySelector('img:not(.bd)').getAttribute('height')||900,bd:l.querySelector('img.bd'),k:parse(l.dataset.k),pk:parse(l.dataset.pk),o:parse(l.dataset.o),w0:0,h0:0})),
+  caps:[...el.querySelectorAll('.cap')].map(c=>{const [a,b]=c.dataset.t.split(':').map(Number);return {c,a,b};})
+}));
+const ht=document.getElementById('ht');
+const dgImgs=[...document.querySelectorAll('#dg img')];
+const steps=[...document.querySelectorAll('#steps div')];
+const prog=document.getElementById('prog');
+const top=document.getElementById('top');
+let vw=0,vh=0;
+
+let PT=false;
+function size(){
+  PT=document.documentElement.clientWidth<innerHeight;
+  document.documentElement.classList.toggle('pt',PT);
+  for(const s of scenes){
+    const W=s.stk.clientWidth,H=s.stk.clientHeight;
+    s.W=W;s.H=H;
+    for(const L of s.layers){
+      const k=Math.max(W/L.iw,H/L.ih);
+      L.w0=L.iw*k;L.h0=L.ih*k;
+      L.img.style.width=L.w0+'px';L.img.style.height=L.h0+'px';
+    }
+  }
+  vw=innerWidth;vh=innerHeight;
+}
+function capOp(p,a,b){
+  const f=.09;
+  if(p<a||p>b) return 0;
+  return Math.min(1,(p-a)/f, b>1?1:(b-p)/f);
+}
+function frame(){
+  ticking=false;
+  const docH=document.documentElement.scrollHeight-vh;
+  prog.style.transform='scaleX('+(docH>0?clamp(scrollY/docH,0,1):0)+')';
+  top.classList.toggle('solid',scrollY>vh*1.6);
+  for(const s of scenes){
+    const r=s.el.getBoundingClientRect();
+    if(r.bottom<-50||r.top>vh+50) continue;
+    const span=r.height-s.H;
+    const p=clamp(-r.top/(span||1),0,1);
+    const land=s.W>s.H;
+    for(const L of s.layers){
+      if((PT||L.all)&&L.pk.length){
+        /* dikey ekran: B (dikey kesit) ile açılır, A'ya (tam render) geri çekilir */
+        const [t,fx,fy]=at(L.pk,p);
+        const zc=Math.min(s.W/L.w0,s.H/L.h0);
+        let z=t>=0?1+(zc-1)*t:1-t;
+        if(RM&&z>1) z=1;
+        const w=L.w0*z,h=L.h0*z;
+        const cy=s.H*(.5-(PT?.08:0)*clamp(t,0,1));
+        const tx=w<=s.W?(s.W-w)/2:clamp(s.W/2-fx*w,s.W-w,0);
+        const ty=h<=s.H?cy-h/2:clamp(s.H/2-fy*h,s.H-h,0);
+        L.img.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0) scale('+z.toFixed(4)+')';
+        if(L.bd) L.bd.style.opacity=clamp(t*1.4,0,1).toFixed(3);
+      } else if(L.k.length){
+        if(L.bd) L.bd.style.opacity='0';
+        let [z,fx,fy]=at(L.k,p);
+        if(RM) z=Math.max(1,Math.min(z,1.15));
+        if(land) z=1+(z-1)*.65;
+        const w=L.w0*z,h=L.h0*z;
+        const tx=clamp(s.W/2-fx*w,s.W-w,0), ty=clamp(s.H/2-fy*h,s.H-h,0);
+        L.img.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0) scale('+z.toFixed(4)+')';
+      }
+      if(L.o.length) L.l.style.opacity=at(L.o,p)[0].toFixed(3);
+    }
+    for(const C of s.caps){
+      const o=capOp(p,C.a,C.b);
+      C.c.style.opacity=o.toFixed(3);
+      C.c.style.transform='translate3d(0,'+((1-o)*24).toFixed(1)+'px,0)';
+    }
+    if(s.el.id==='acilis'){
+      const o=clamp(1-p*1.9,0,1);
+      ht.style.opacity=o.toFixed(3);
+      ht.style.transform='translate3d(0,'+(-p*60).toFixed(1)+'px,0)';
+    }
+    if(s.el.id==='iskelet'){
+      const q=p*3;
+      dgImgs.forEach((im,i)=>{
+        const d=q-(i+.5);
+        const o=i===0&&q<.5?1:i===2&&q>2.5?1:clamp(1-Math.abs(d)*1.6,0,1);
+        im.style.opacity=o.toFixed(3);
+        im.style.transform='translate3d(0,'+(RM?0:(-d*14)).toFixed(1)+'px,0)';
+      });
+      const idx=Math.min(2,Math.floor(q));
+      steps.forEach((st,i)=>st.classList.toggle('on',i===idx));
+    }
+  }
+}
+let ticking=false;
+function req(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+addEventListener('scroll',req,{passive:true});
+let rt;
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();frame();},80);});
+addEventListener('orientationchange',()=>setTimeout(()=>{size();frame();},250));
+size();frame();
+document.fonts&&document.fonts.ready.then(()=>{size();frame();});
+
+/* menü */
+const menu=document.getElementById('menu'),mo=document.getElementById('mopen'),mc=document.getElementById('mclose');
+const setMenu=v=>{menu.classList.toggle('open',v);mo.setAttribute('aria-expanded',v);if(v)mc.focus();};
+mo.addEventListener('click',()=>setMenu(true));
+mc.addEventListener('click',()=>setMenu(false));
+menu.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  e.preventDefault();setMenu(false);
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t) t.scrollIntoView({behavior:RM?'auto':'smooth'});
+});
+document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'});});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+
+/* galeriler */
+document.querySelectorAll('.gal').forEach(g=>{
+  const track=g.querySelector('.track'),cards=[...track.children];
+  const cur=()=>{const x=track.scrollLeft;let b=0,d=1e9;cards.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-cards[0].offsetLeft-x);if(dd<d){d=dd;b=i;}});return b;};
+  const go=i=>{const c=cards[clamp(i,0,cards.length-1)];track.scrollTo({left:c.offsetLeft-cards[0].offsetLeft,behavior:RM?'auto':'smooth'});};
+  g.querySelector('.gp').addEventListener('click',()=>go(cur()-1));
+  g.querySelector('.gn').addEventListener('click',()=>go(cur()+1));
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1);}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1);}});
+});
+/* çizim büyütme: kırpılmamış, yakınlaştırılabilir */
+const LBI=dgImgs.map(im=>[im.getAttribute('src'),im.dataset.t]);
+const lbx=document.getElementById('lbx'),stage=document.getElementById('stage'),lbimg=document.getElementById('lbimg'),lbt=document.getElementById('lbt');
+let li=0,zs=1,zx=0,zy=0,bw=0,bh=0,bx=0,by=0,opener=null;
+function lfit(){
+  const iw=lbimg.naturalWidth||1600,ih=lbimg.naturalHeight||720;
+  const W=stage.clientWidth,H=stage.clientHeight,k=Math.min(W/iw,(H-120)/ih);
+  bw=iw*k;bh=ih*k;bx=(W-bw)/2;by=(H-bh)/2;
+  lbimg.style.width=bw+'px';lbimg.style.height=bh+'px';zs=1;zx=0;zy=0;lapply();
+}
+function lapply(){
+  const W=stage.clientWidth,H=stage.clientHeight,w=bw*zs,h=bh*zs;
+  zx=w<=W?(W-w)/2-bx:clamp(zx,W-w-bx,-bx); zy=h<=H?(H-h)/2-by:clamp(zy,H-h-by,-by);
+  lbimg.style.transform='translate3d('+(bx+zx).toFixed(1)+'px,'+(by+zy).toFixed(1)+'px,0) scale('+zs.toFixed(4)+')';
+}
+function lshow(i){li=(i+LBI.length)%LBI.length;lbimg.onload=lfit;lbimg.src=LBI[li][0];lbimg.alt=LBI[li][1];lbt.textContent=LBI[li][1]+'  ·  '+(li+1)+' / '+LBI.length;if(lbimg.complete)lfit();}
+function lopen(btn){opener=btn;let b=0,bo=-1;dgImgs.forEach((im,i)=>{const o=+(im.style.opacity||0);if(o>bo){bo=o;b=i;}});lbx.classList.add('open');document.body.style.overflow='hidden';lshow(b);document.getElementById('lbc').focus();}
+function lclose(){lbx.classList.remove('open');document.body.style.overflow='';if(opener)opener.focus();}
+function lzoom(ns,cx,cy){ns=clamp(ns,1,6);const ix=(cx-bx-zx)/zs,iy=(cy-by-zy)/zs;zx=cx-bx-ix*ns;zy=cy-by-iy*ns;zs=ns;lapply();}
+document.getElementById('dgz').addEventListener('click',e=>lopen(e.currentTarget));
+document.getElementById('dg').addEventListener('click',()=>lopen(document.getElementById('dgz')));
+document.getElementById('lbc').addEventListener('click',lclose);
+document.getElementById('lbp').addEventListener('click',()=>lshow(li-1));
+document.getElementById('lbn').addEventListener('click',()=>lshow(li+1));
+addEventListener('keydown',e=>{if(!lbx.classList.contains('open'))return;if(e.key==='Escape')lclose();if(e.key==='ArrowLeft')lshow(li-1);if(e.key==='ArrowRight')lshow(li+1);});
+addEventListener('resize',()=>{if(lbx.classList.contains('open'))setTimeout(lfit,120);});
+['gesturestart','gesturechange'].forEach(t=>lbx.addEventListener(t,e=>e.preventDefault()));
+const pts=new Map();let g=null,lastTap=0,moved=false;
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+  if(pts.size===2){const [a,b]=[...pts.values()];g={d:Math.hypot(a.x-b.x,a.y-b.y),s:zs};}else g={sx:e.clientX,sy:e.clientY,zx,zy};});
+stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&g&&g.d){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);moved=true;lzoom(g.s*d/g.d,(a.x+b.x)/2,(a.y+b.y)/2);g.s=zs;g.d=d;}
+  else if(pts.size===1&&g&&g.sx!==undefined){const dx=e.clientX-g.sx,dy=e.clientY-g.sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(zs>1.01){zx=g.zx+dx;zy=g.zy+dy;lapply();}}});
+function lup(e){if(!pts.has(e.pointerId))return;const st=g;pts.delete(e.pointerId);
+  if(pts.size===0){
+    if(st&&st.sx!==undefined&&zs<=1.01){const dx=e.clientX-st.sx;if(Math.abs(dx)>50)lshow(li+(dx<0?1:-1));}
+    if(!moved){const t=Date.now();if(t-lastTap<300){lzoom(zs>1.2?1:2.5,e.clientX,e.clientY);lastTap=0;}else lastTap=t;}
+    g=null;
+  }else if(pts.size===1){const [q]=[...pts.values()];g={sx:q.x,sy:q.y,zx,zy};}}
+stage.addEventListener('pointerup',lup);stage.addEventListener('pointercancel',lup);
+stage.addEventListener('wheel',e=>{e.preventDefault();lzoom(zs*Math.exp(-e.deltaY*.0015),e.clientX,e.clientY);},{passive:false});
+
+}
+</script>
+</body>
+</html>
